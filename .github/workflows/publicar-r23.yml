@@ -1,0 +1,28 @@
+name: Publicar AM I NIMA PT-BR r23
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publicar-r23.yml]
+
+permissions:
+  contents: write
+
+concurrency: publicar-am-i-nima-ptbr-r23
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verificar ZIP e criar a release
+        shell: bash
+        run: |
+          archive=Am-I-Nima-PTBR-Steam-r23.zip
+          gh api "repos/$GH_REPO/contents/downloads/$archive?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$archive"
+          echo "68da571678203bdc50d36a88bd118b335cca274d2c541dbd10b15673b9b3ffe1  $archive" | sha256sum --check
+          gh api "repos/$GH_REPO/contents/VERSAO-r23.md?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > notas.md
+          gh release create r23 "$archive" --target "$GITHUB_SHA" --title "AM I NIMA PT-BR r23 para Steam" --notes-file notas.md
