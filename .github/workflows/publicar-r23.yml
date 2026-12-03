@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           archive=Am-I-Nima-PTBR-Steam-r23.zip
-          gh api "repos/$GH_REPO/contents/downloads/$archive?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$archive"
+          curl --fail --silent --show-error --location --retry 3 --output "$archive" "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/downloads/$archive"
           echo "68da571678203bdc50d36a88bd118b335cca274d2c541dbd10b15673b9b3ffe1  $archive" | sha256sum --check
-          gh api "repos/$GH_REPO/contents/VERSAO-r23.md?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > notas.md
+          curl --fail --silent --show-error --location --retry 3 --output notas.md "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/VERSAO-r23.md"
           gh release create r23 "$archive" --target "$GITHUB_SHA" --title "AM I NIMA PT-BR r23 para Steam" --notes-file notas.md
