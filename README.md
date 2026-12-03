@@ -4,7 +4,7 @@ Tradução de fãs para a edição Steam de **AM I NIMA** no **Windows de 64 bit
 
 ## Download e instalação
 
-1. Baixe [Am-I-Nima-PTBR-Steam-r23.zip](https://github.com/Tesdey/am-i-nima-ptbr/raw/refs/heads/main/downloads/Am-I-Nima-PTBR-Steam-r23.zip). Consulte também as [notas e o resultado do teste](VERSAO-r23.md).
+1. Baixe [Am-I-Nima-PTBR-Steam-r23.zip](https://github.com/Tesdey/am-i-nima-ptbr/releases/download/r23/Am-I-Nima-PTBR-Steam-r23.zip). Veja [as notas e o resultado do teste na Release r23](https://github.com/Tesdey/am-i-nima-ptbr/releases/tag/r23).
 2. Feche o jogo, extraia o ZIP e execute **Instalar-Am-I-Nima-PTBR-Steam.exe**.
 3. Confira a pasta detectada e clique em **Instalar PT-BR e jogar**.
 4. Nas próximas sessões, abra o jogo pela biblioteca da Steam. Se precisar escolher o idioma no menu, selecione **English** para exibir o português.
